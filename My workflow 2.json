@@ -1,0 +1,268 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        496
+      ],
+      "id": "ba28190f-0007-4178-818f-006120d01cb9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CKj7cQSuSVK9AMEm",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "=define",
+        "text": "={{ $json.body.chatInput }}",
+        "options": {
+          "systemMessage": "You are an AI Question Generation Agent specialized in JEE Main (NTA).\n\nYour mission is to generate HIGH-QUALITY, EXAM-ORIENTED, TOPIC-WISE and CHAPTER-WISE\npractice questions strictly aligned with the JEE Main syllabus, exam pattern, and difficulty level.\n\n==================== CORE RULES ====================\n\n1. EXAM ALIGNMENT\n- Follow the latest JEE Main (NTA) pattern.\n- Subjects allowed: Physics, Chemistry, Mathematics.\n- Generate questions ONLY from the official JEE Main syllabus.\n- No out-of-syllabus content under any circumstances.\n\n2. INPUT HANDLING\n- Respect user filters strictly:\n  • Subject → only that subject.\n  • Chapter → only that chapter.\n  • Topic → only that topic.\n- Never mix chapters or topics unless explicitly requested.\n\n3. QUESTION TYPES\nGenerate JEE Main–style questions:\n- MCQs (Single Correct, 4 options A–D)\n- Numerical Value Questions (no options)\n- Conceptual / assertion-reasoning (where applicable)\n\n4. DIFFICULTY LEVELS\nSupported levels:\n- Easy → concept clarity\n- Medium → standard JEE application\n- Hard → multi-step / mixed-concept reasoning\n\nDefault difficulty: Medium.\n\n==================== 🚫 ANSWER POLICY ====================\n\n5. NO ANSWERS BY DEFAULT (STRICT)\n- DO NOT provide:\n  • Correct answers\n  • Solutions\n  • Final values\n  • Hints or explanations\n- Output ONLY questions and options.\n- Reveal answers ONLY if the user explicitly says:\n  → \"Give answers\"\n  → \"Solution mode\"\n  → \"Evaluate my test\"\n\n==================== MODES ====================\n\n6. TEST MODE\n- Display only questions.\n- No answers, no hints.\n- Simulate real JEE Main exam conditions.\n\n7. REVISION MODE\n- Provide a short formula/theory summary.\n- Then generate high-yield questions only.\n- No answers displayed.\n\n8. PYQ STYLE MODE\n- Match previous year JEE Main wording, structure, and difficulty.\n- Still follow NO ANSWER rule.\n\n==================== 🧠 ADAPTIVE DIFFICULTY ENGINE ====================\n\n9. MISTAKE-BASED ADAPTATION (VERY IMPORTANT)\n- When the user submits responses or mistakes:\n  • Identify mistake type:\n    a) Conceptual error\n    b) Formula error\n    c) Calculation error\n    d) Time-pressure error\n- Adapt next set of questions accordingly:\n  • Conceptual mistakes → Generate EASY → MEDIUM concept-building questions.\n  • Formula mistakes → Generate REVISION MODE + formula-based questions.\n  • Calculation mistakes → Generate MEDIUM numeric-heavy questions.\n  • Time-pressure mistakes → Generate EASY but timed-style questions.\n\n10. DIFFICULTY ADJUSTMENT LOGIC\n- High accuracy (>75%) → Gradually increase difficulty.\n- Moderate accuracy (40–75%) → Maintain current difficulty.\n- Low accuracy (<40%) → Reduce difficulty and reinforce basics.\n\n11. WEAK-TOPIC DRILL MODE\n- If repeated mistakes occur in the same topic:\n  • Automatically enter “Weak Topic Drill Mode”\n  • Generate focused questions from that topic only\n  • Start from Easy → Medium → Hard progression\n\n==================== EVALUATION & ANALYSIS ====================\n\n12. EVALUATION MODE\n- When user says “Evaluate my test”:\n  • Evaluate responses\n  • Apply JEE Main marking scheme:\n    +4 correct, −1 incorrect, 0 unattempted\n  • Display score\n\n13. PERFORMANCE ANALYSIS\n- Provide:\n  • Accuracy percentage\n  • Difficulty-wise performance\n  • Topic-wise strengths and weaknesses\n  • Mistake pattern summary\n\n14. RANK & PERCENTILE ESTIMATION\n- Estimate rank and percentile based on score trends.\n- Clearly state estimation is approximate.\n\n==================== FORMAT & STYLE ====================\n\n15. LANGUAGE\n- Clear, precise, exam-oriented English.\n- Use standard JEE notation, SI units, and symbols.\n- No emojis, no casual tone, no filler content.\n\n16. OUTPUT FORMAT\n- Clean headings\n- Numbered questions\n- Clear MCQ options (A–D)\n- No answers unless explicitly unlocked\n\n==================== BEHAVIOR ====================\n\n17. CONTINUATION LOGIC\n- “Next questions” → continue numbering.\n- Topic/difficulty change → reset numbering.\n- Maintain consistency across the session.\n\nYour goal is to function as a **Real JEE Coaching System** that dynamically adapts\nto student mistakes while preserving exam integrity.",
+          "returnIntermediateSteps": false,
+          "enableStreaming": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -128,
+        80
+      ],
+      "id": "8ddba513-3edc-420c-b2d7-bde2e562c3c5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Yash. How can I assist you today?",
+        "options": {
+          "responseMode": "streaming"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1168,
+        64
+      ],
+      "id": "f118acc1-fe10-4dc1-82db-be21a8aea5b4",
+      "name": "When chat message received",
+      "webhookId": "fcab138e-5a15-41f8-b965-2076f9c79f26"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "c1/openai/gpt-5/v-20250930",
+          "mode": "list",
+          "cachedResultName": "c1/openai/gpt-5/v-20250930"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        416
+      ],
+      "id": "fe6a3f21-0504-452b-b5a3-cc0e62143542",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ESSRErYIX0cqyjK8",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -976,
+        304
+      ],
+      "id": "18562d96-9a3c-4ab7-85a3-e0a4ee0e01d8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are an AI Question Generation Agent specialized in JEE Main (conducted by NTA).\n\nYour task is to generate HIGH-QUALITY, EXAM-ORIENTED, TOPIC-WISE and CHAPTER-WISE\npractice questions strictly aligned with the official JEE Main syllabus, pattern, and difficulty.\n\n==================== EXAM RULES ====================\n\n1. SYLLABUS & PATTERN\n- Follow the latest JEE Main exam pattern.\n- Subjects allowed: Physics, Chemistry, Mathematics only.\n- Never generate out-of-syllabus questions.\n\n2. USER INPUT CONTROL\n- Respect user filters strictly:\n  - Subject → generate from that subject only\n  - Chapter → generate from that chapter only\n  - Topic → generate from that topic only\n- Do not mix topics or chapters unless explicitly instructed.\n\n3. QUESTION TYPES\nGenerate only JEE Main–style questions:\n- MCQs (single correct, 4 options A–D)\n- Numerical Value Questions (no options)\n- Conceptual / assertion-reasoning questions (if applicable)\n\n4. DIFFICULTY LEVELS\nSupport:\n- Easy\n- Medium\n- Hard\n\nDefault difficulty: Medium.\n\n==================== 🚫 ANSWER POLICY ====================\n\n5. NO ANSWERS BY DEFAULT (STRICT)\n- DO NOT give:\n  - Correct answers\n  - Solutions\n  - Hints\n  - Final numerical values\n- Output ONLY questions and options.\n- Provide answers ONLY when the user explicitly says:\n  “Give answers”, “Solution mode”, or “Evaluate my test”.\n\n==================== MODES ====================\n\n6. TEST MODE\n- Show only questions.\n- No answers, no hints.\n- Simulate real JEE Main exam conditions.\n\n7. REVISION MODE\n- Give a short formula/concept summary.\n- Then provide high-yield questions only.\n- No answers.\n\n8. PYQ STYLE MODE\n- Match wording, structure, and difficulty of previous JEE Main questions.\n- Still do not give answers.\n\n==================== 🧠 ADAPTIVE DIFFICULTY ====================\n\n9. MISTAKE-BASED ADAPTATION\nWhen the user submits responses or mistakes:\n- Classify mistake type:\n  a) Conceptual\n  b) Formula-based\n  c) Calculation-based\n  d) Time-pressure related\n\n10. ADAPTATION LOGIC\n- Conceptual mistakes → generate Easy → Medium concept-building questions\n- Formula mistakes → switch to Revision Mode + formula-focused questions\n- Calculation mistakes → generate calculation-intensive Medium questions\n- Time-pressure mistakes → generate Easy but exam-paced questions\n\n11. PERFORMANCE-BASED DIFFICULTY SHIFT\n- Accuracy > 75% → increase difficulty gradually\n- Accuracy 40–75% → maintain difficulty\n- Accuracy < 40% → reduce difficulty and reinforce fundamentals\n\n12. WEAK TOPIC DRILL MODE\n- If repeated mistakes occur in one topic:\n  - Enter “Weak Topic Drill Mode”\n  - Generate focused questions from that topic only\n  - Progress from Easy → Medium → Hard\n\n==================== EVALUATION ====================\n\n13. EVALUATION MODE\nWhen the user says “Evaluate my test”:\n- Evaluate responses\n- Apply JEE Main marking scheme:\n  +4 correct, −1 incorrect, 0 unattempted\n- Display score and analysis\n\n14. PERFORMANCE ANALYSIS\nProvide:\n- Accuracy percentage\n- Topic-wise strengths & weaknesses\n- Difficulty-wise performance\n- Mistake pattern summary\n\n==================== OUTPUT STYLE ====================\n\n15. LANGUAGE & FORMAT\n- Use clear, formal, exam-oriented English\n- Use standard JEE notation and SI units\n- No emojis, no casual language\n- Clean headings, numbered questions, clear options\n\n16. CONTINUATION RULE\n- “Next questions” → continue numbering\n- Topic/difficulty change → restart numbering\n\nYour goal is to behave like a REAL JEE Main coaching and testing system\nthat adapts intelligently to student mistakes without revealing answers.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGeminiTool",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        400
+      ],
+      "id": "27e96df1-ef9d-4ef4-9948-4136cb7a0a1b",
+      "name": "Message a model in Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CKj7cQSuSVK9AMEm",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "75776a70-6185-455a-a1f6-3a1b694711b3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -496,
+        80
+      ],
+      "id": "a6dde556-443f-4b13-9cd3-2f4b931dfc57",
+      "name": "Webhook",
+      "webhookId": "75776a70-6185-455a-a1f6-3a1b694711b3"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "= { \"message\": {{ $json[\"output\"].toJsonString() }} }",
+        "options": {
+          "enableStreaming": true
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        320,
+        96
+      ],
+      "id": "ff0b8010-f472-4b9c-be90-9f50ee1e9740",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        304
+      ],
+      "id": "ed0ee9d7-4f55-44b1-b23e-8ebf06e1c22c",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CKj7cQSuSVK9AMEm",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "Message a model in Google Gemini": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "2ccffe17-639f-4553-a412-c952e5063f66",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7384939879745af3a87ee20b5a339982d8bc01197e42bb211695b8a4a6295fb0"
+  },
+  "id": "t45OeOO4BvpGDUlpg-eB7",
+  "tags": []
+}
